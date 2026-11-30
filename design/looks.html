@@ -1,0 +1,233 @@
+<title>Tracker Looks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Bricolage+Grotesque:wght@500;700;800&family=JetBrains+Mono:wght@500&family=Manrope:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+<style>
+/* Layout: four concept sections, each showing one Today screen in a light and a dark phone frame. */
+:root {
+  --pg-bg: #f6f6f9; --pg-fg: #16161d; --pg-muted: #62626f; --pg-line: #dcdce4; --pg-chip: #ffffff;
+  --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --pg-bg: #0f0f14; --pg-fg: #efeff5; --pg-muted: #9a9aa8; --pg-line: #26262f; --pg-chip: #191920; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --pg-bg: #0f0f14; --pg-fg: #efeff5; --pg-muted: #9a9aa8; --pg-line: #26262f; --pg-chip: #191920; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--pg-bg); color: var(--pg-fg); font-family: var(--font-ui); padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; }
+.wrap { max-width: 860px; margin: 0 auto; }
+h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 8px; letter-spacing: -0.02em; text-wrap: balance; }
+.lede { color: var(--pg-muted); max-width: 56ch; margin: 0 0 40px; line-height: 1.6; font-size: 15px; }
+section { margin-bottom: 56px; }
+.head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; flex-wrap: wrap; }
+.tagk { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--pg-chip); border: 1px solid var(--pg-line); }
+h2 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+.why { color: var(--pg-muted); font-size: 14px; line-height: 1.55; max-width: 62ch; margin: 0 0 18px; }
+.pair { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mode { font-size: 12px; color: var(--pg-muted); letter-spacing: .06em; text-transform: uppercase; }
+.frame { width: min(340px, 100%); min-height: 640px; border-radius: 30px; padding: 20px; position: relative; overflow: hidden; background: var(--bg); color: var(--fg); border: 1px solid var(--line); }
+.frame svg { display: block; }
+.chk { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- J: Aurora glass (Plus Jakarta Sans) ---------- */
+.c1 { font-family: "Plus Jakarta Sans", sans-serif; }
+.c1.light { --bg: #eceeff; --fg: #1d1b3a; --muted: #6a678f; --glass: rgba(255,255,255,.6); --line: rgba(255,255,255,.9); --a1: #7c5cff; --a2: #14c2ae; --ok: #12b58b; --blob: .55; }
+.c1.dark { --bg: #0b0a1d; --fg: #f1f0ff; --muted: #9b99c6; --glass: rgba(255,255,255,.07); --line: rgba(255,255,255,.14); --a1: #9a85ff; --a2: #2fe0cb; --ok: #34d6a6; --blob: .5; }
+.c1 .blob { position: absolute; width: 260px; height: 260px; border-radius: 50%; filter: blur(30px); opacity: var(--blob); }
+.c1 .b1 { background: radial-gradient(circle, var(--a1), transparent 68%); top: -70px; right: -70px; }
+.c1 .b2 { background: radial-gradient(circle, var(--a2), transparent 68%); bottom: -80px; left: -90px; }
+.c1 .in { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.c1 .top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.c1 .pill { font-size: 12px; padding: 5px 11px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(12px); }
+.c1 .glass { background: var(--glass); border: 1px solid var(--line); border-radius: 22px; padding: 16px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.c1 .hero { display: flex; align-items: center; gap: 16px; }
+.c1 .hero .num { font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+.c1 .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.c1 h3 { margin: 0 0 2px; font-size: 16px; }
+.c1 .t { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.c1 .t:first-of-type { border-top: 0; }
+.c1 .cb { width: 22px; height: 22px; border-radius: 8px; border: 1.5px solid var(--muted); display: grid; place-items: center; flex: none; color: #fff; }
+.c1 .t.d .cb { background: linear-gradient(135deg, var(--a1), var(--a2)); border-color: transparent; }
+.c1 .t.d span { color: var(--muted); text-decoration: line-through; }
+.c1 .t.n { font-weight: 600; }
+.c1 .t.n .cb { border-color: var(--a1); box-shadow: 0 0 0 4px color-mix(in srgb, var(--a1) 22%, transparent); }
+.c1 .rem { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+.c1 .rem b { color: var(--fg); font-weight: 600; }
+.c1 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--a2); box-shadow: 0 0 10px var(--a2); }
+
+/* ---------- K: Swiss bold (Archivo + JetBrains Mono) ---------- */
+.c2 { font-family: "Archivo", sans-serif; }
+.c2.light { --bg: #f5f6f8; --fg: #0d0f14; --muted: #666b78; --line: #0d0f14; --a1: #2a4bff; --on: #ffffff; }
+.c2.dark { --bg: #0b0c10; --fg: #f2f3f7; --muted: #8a8fa0; --line: #f2f3f7; --a1: #5a74ff; --on: #0b0c10; }
+.c2 .mono { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.c2 .row { display: flex; justify-content: space-between; border-bottom: 2px solid var(--line); padding-bottom: 10px; }
+.c2 .big { font-weight: 900; font-size: 148px; line-height: .86; letter-spacing: -.06em; margin: 14px 0 6px -6px; }
+.c2 .big small { font-size: 44px; letter-spacing: 0; margin-left: 4px; color: var(--a1); }
+.c2 .segs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 10px 0 4px; }
+.c2 .seg { height: 10px; border: 1.5px solid var(--line); position: relative; }
+.c2 .seg i { position: absolute; inset: 0 auto 0 0; background: var(--a1); }
+.c2 .labels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; color: var(--muted); font-size: 9px; }
+.c2 .next { background: var(--a1); color: var(--on); padding: 16px; margin: 18px 0 8px; }
+.c2 .next .mono { opacity: .8; }
+.c2 .next p { margin: 6px 0 0; font-weight: 800; font-size: 20px; line-height: 1.15; letter-spacing: -.01em; }
+.c2 .t { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 25%, transparent); font-size: 14px; font-weight: 500; }
+.c2 .cb { width: 18px; height: 18px; border: 2px solid var(--line); display: grid; place-items: center; flex: none; }
+.c2 .t.d .cb { background: var(--line); color: var(--bg); }
+.c2 .t.d span { color: var(--muted); text-decoration: line-through; }
+
+/* ---------- L: Soft pop (Bricolage Grotesque) ---------- */
+.c3 { font-family: "Bricolage Grotesque", sans-serif; }
+.c3.light { --bg: #efe9ff; --fg: #1c1530; --line: #1c1530; --k1: #ffd0b5; --k2: #b9efd4; --k3: #fff09e; --k4: #bde0ff; --card: #ffffff; --muted: #5c5278; }
+.c3.dark { --bg: #15102a; --fg: #f4efff; --line: #f4efff; --k1: #5a3350; --k2: #1e4a42; --k3: #5b4a1a; --k4: #1d3d66; --card: #1f1838; --muted: #b3a8d6; }
+.c3 .hi { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.c3 .hi h3 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.c3 .av { width: 42px; height: 42px; border-radius: 50%; background: var(--k3); border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; }
+.c3 .bx { border: 2px solid var(--line); border-radius: 20px; box-shadow: 4px 4px 0 var(--line); padding: 14px; }
+.c3 .stat { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; margin-bottom: 14px; }
+.c3 .stat .big { font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.c3 .stat small { display: block; font-size: 12px; font-weight: 500; margin-top: 4px; }
+.c3 .pb { height: 14px; border: 2px solid var(--line); border-radius: 99px; background: var(--card); margin-top: 10px; overflow: hidden; }
+.c3 .pb i { display: block; height: 100%; background: var(--line); }
+.c3 .days { display: flex; gap: 5px; margin-top: 8px; }
+.c3 .days b { flex: 1; height: 22px; border: 2px solid var(--line); border-radius: 8px; background: var(--card); }
+.c3 .days b.on { background: var(--line); }
+.c3 .t { display: flex; gap: 10px; align-items: center; padding: 11px 12px; border: 2px solid var(--line); border-radius: 16px; margin-bottom: 9px; font-weight: 600; font-size: 14px; background: var(--card); }
+.c3 .cb { width: 24px; height: 24px; border: 2px solid var(--line); border-radius: 9px; display: grid; place-items: center; flex: none; background: var(--card); }
+.c3 .t.d { background: var(--k2); }
+.c3 .t.d .cb { background: var(--line); color: var(--bg); }
+.c3 .t.d span { text-decoration: line-through; opacity: .7; }
+.c3 .t.n { background: var(--k3); box-shadow: 3px 3px 0 var(--line); }
+.c3 .rem { background: var(--k4); display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; padding: 10px 12px; border: 2px solid var(--line); border-radius: 14px; margin-top: 4px; }
+
+/* ---------- M: Orbit rings (Manrope) ---------- */
+.c4 { font-family: "Manrope", sans-serif; }
+.c4.light { --bg: #ffffff; --fg: #101114; --muted: #7b7f8a; --line: #eceef2; --track: #f0f1f5; --r1: #ff4d7e; --r2: #ff9f1c; --r3: #2ec4b6; --r4: #4d8bff; --r5: #9b6bff; }
+.c4.dark { --bg: #000000; --fg: #f5f6f8; --muted: #8b8f9c; --line: #1c1d22; --track: #17181d; --r1: #ff5c8a; --r2: #ffae33; --r3: #3fe0d0; --r4: #6ba0ff; --r5: #b18cff; }
+.c4 .top { display: flex; justify-content: space-between; align-items: baseline; }
+.c4 .top h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.c4 .top span { color: var(--muted); font-size: 13px; font-weight: 500; }
+.c4 .orb { position: relative; width: 200px; height: 200px; margin: 14px auto 8px; }
+.c4 .orb .mid { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 28px; letter-spacing: -.03em; line-height: 1; }
+.c4 .orb .mid small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0; margin-top: 3px; }
+.c4 .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 6px 4px 14px; font-size: 12px; font-weight: 600; }
+.c4 .lg div { display: flex; align-items: center; gap: 7px; }
+.c4 .lg i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.c4 .lg b { margin-left: auto; font-weight: 700; color: var(--muted); }
+.c4 .strip { display: flex; justify-content: space-between; margin: 0 4px 12px; }
+.c4 .strip div { display: grid; gap: 5px; justify-items: center; font-size: 10px; color: var(--muted); font-weight: 700; }
+.c4 .strip i { width: 26px; height: 26px; border-radius: 50%; background: var(--track); display: block; }
+.c4 .strip i.on { background: var(--r3); }
+.c4 .t { display: flex; gap: 12px; align-items: center; padding: 11px 4px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.c4 .cb { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; flex: none; }
+.c4 .t.d .cb { background: var(--r3); border-color: var(--r3); color: #fff; }
+.c4 .t.d span { color: var(--muted); text-decoration: line-through; font-weight: 500; }
+.c4 .t.n .cb { border-color: var(--r5); }
+@media (prefers-reduced-motion: no-preference) { .c4 circle.arc { transition: stroke-dashoffset .6s ease; } }
+</style>
+
+<div class="wrap">
+  <h1>Four looks for the tracker</h1>
+  <p class="lede">Each look is shown on the Today screen in light and dark. Same data in all of them: week 6 of 16, 33% done, a five-day streak and a reminder set for 6 pm. Tell me which one you want and I will rebuild the app in it.</p>
+
+  <section>
+    <div class="head"><span class="tagk">J</span><h2>Aurora</h2></div>
+    <p class="why">Frosted glass over soft colour washes. Calm and modern, with a gradient ring as the centrepiece.</p>
+    <div class="pair"><div class="col"><span class="mode">Light</span><div class="frame c1 light" id="c1-light"></div></div><div class="col"><span class="mode">Dark</span><div class="frame c1 dark" id="c1-dark"></div></div></div>
+  </section>
+
+  <section>
+    <div class="head"><span class="tagk">K</span><h2>Swiss</h2></div>
+    <p class="why">One huge percentage, hard rules and a single electric blue. Reads like a printed poster, and the next task is impossible to miss.</p>
+    <div class="pair"><div class="col"><span class="mode">Light</span><div class="frame c2 light" id="c2-light"></div></div><div class="col"><span class="mode">Dark</span><div class="frame c2 dark" id="c2-dark"></div></div></div>
+  </section>
+
+  <section>
+    <div class="head"><span class="tagk">L</span><h2>Soft pop</h2></div>
+    <p class="why">Chunky outlines, offset shadows and pastel blocks. Friendly and a bit playful, so ticking things off feels like a small reward.</p>
+    <div class="pair"><div class="col"><span class="mode">Light</span><div class="frame c3 light" id="c3-light"></div></div><div class="col"><span class="mode">Dark</span><div class="frame c3 dark" id="c3-dark"></div></div></div>
+  </section>
+
+  <section>
+    <div class="head"><span class="tagk">M</span><h2>Orbit</h2></div>
+    <p class="why">One ring per phase, nested like an activity tracker. Closing the rings is the goal, and the week strip shows your streak at a glance.</p>
+    <div class="pair"><div class="col"><span class="mode">Light</span><div class="frame c4 light" id="c4-light"></div></div><div class="col"><span class="mode">Dark</span><div class="frame c4 dark" id="c4-dark"></div></div></div>
+  </section>
+</div>
+
+<script>
+var D = {
+  pct: 33, streak: 5, week: 6, weekTitle: "RAG end to end", plan: "AI Engineer Plan",
+  tasks: [
+    { t: "Watch RAG talks from AI Engineer", d: 1 },
+    { t: "Build Q&A with citations", d: 1 },
+    { t: "Add hybrid search and a reranker", d: 0, n: 1 },
+    { t: "Add query rewriting, measure the gain", d: 0 }
+  ],
+  phases: [100, 38, 0, 0, 0],
+  names: ["Foundations", "Core patterns", "Evals", "Agents", "Production"],
+  days: [1, 1, 1, 1, 1, 0, 0], dn: ["M", "T", "W", "T", "F", "S", "S"]
+};
+var CHK = '<svg class="chk" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+var BELL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>';
+
+function tasks(fn) {
+  return D.tasks.map(function (x) {
+    return '<div class="t' + (x.d ? " d" : x.n ? " n" : "") + '"><span class="cb">' + (x.d ? CHK : "") + "</span><span>" + x.t + "</span></div>";
+  }).join("");
+}
+
+function c1(u) {
+  var r = 38, c = 2 * Math.PI * r, off = c * (1 - D.pct / 100);
+  return '<div class="blob b1"></div><div class="blob b2"></div><div class="in">' +
+    '<div class="top"><span>Today</span><span class="pill">' + D.streak + ' day streak</span></div>' +
+    '<div class="glass hero"><svg width="104" height="104" viewBox="0 0 104 104"><defs><linearGradient id="g' + u + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs>' +
+    '<circle cx="52" cy="52" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="10"/>' +
+    '<circle cx="52" cy="52" r="' + r + '" fill="none" stroke="url(#g' + u + ')" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 52 52)"/></svg>' +
+    '<div><div class="num">' + D.pct + '%</div><div class="sub">' + D.plan + '<br>Week ' + D.week + ' of 16</div></div></div>' +
+    '<div class="glass"><h3>Week ' + D.week + ': ' + D.weekTitle + '</h3><div class="sub" style="margin:0 0 6px">2 of 4 done</div>' + tasks() + '</div>' +
+    '<div class="glass rem"><span class="dot"></span><span>Reminder at <b>6:00 pm</b> if nothing is ticked</span></div></div>';
+}
+
+function c2() {
+  var segs = D.phases.map(function (p) { return '<div class="seg"><i style="width:' + p + '%"></i></div>'; }).join("");
+  var lab = D.names.map(function (n) { return "<span class=\"mono\">" + n.slice(0, 5) + "</span>"; }).join("");
+  var next = D.tasks.filter(function (x) { return x.n; })[0];
+  return '<div class="row mono"><span>Week 0' + D.week + ' / 16</span><span>' + D.streak + 'd streak</span></div>' +
+    '<div class="big">' + D.pct + '<small>%</small></div>' +
+    '<div class="mono" style="color:var(--muted)">Complete · ' + D.plan + '</div>' +
+    '<div class="segs">' + segs + '</div><div class="labels">' + lab + '</div>' +
+    '<div class="next"><span class="mono">Next up</span><p>' + next.t + '</p></div>' +
+    D.tasks.map(function (x) { return '<div class="t' + (x.d ? " d" : "") + '"><span class="cb">' + (x.d ? CHK : "") + "</span><span>" + x.t + "</span></div>"; }).join("");
+}
+
+function c3() {
+  var days = D.days.map(function (d) { return '<b class="' + (d ? "on" : "") + '"></b>'; }).join("");
+  return '<div class="hi"><h3>Keep going,<br>Tanya</h3><div class="av">' + D.streak + '</div></div>' +
+    '<div class="stat"><div class="bx" style="background:var(--k1)"><div class="big">' + D.pct + '%</div><small>of the plan</small><div class="pb"><i style="width:' + D.pct + '%"></i></div></div>' +
+    '<div class="bx" style="background:var(--k4)"><div class="big">' + D.streak + '</div><small>day streak</small><div class="days">' + days + '</div></div></div>' +
+    '<div style="font-weight:800;font-size:15px;margin:0 2px 8px">Week ' + D.week + ': ' + D.weekTitle + '</div>' + tasks() +
+    '<div class="rem">' + BELL + ' Nudge at 6:00 pm if you have not ticked anything</div>';
+}
+
+function c4() {
+  var cols = ["var(--r1)", "var(--r2)", "var(--r3)", "var(--r4)", "var(--r5)"], rs = [88, 74, 60, 46, 32], arcs = "";
+  rs.forEach(function (r, i) {
+    var c = 2 * Math.PI * r, p = D.phases[i] || 0.0001;
+    arcs += '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="var(--track)" stroke-width="10"/>' +
+      '<circle class="arc" cx="100" cy="100" r="' + r + '" fill="none" stroke="' + cols[i] + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - p / 100)).toFixed(1) + '" transform="rotate(-90 100 100)"' + (D.phases[i] ? "" : ' opacity="0"') + "/>";
+  });
+  var lg = D.names.map(function (n, i) { return '<div><i style="background:' + cols[i] + '"></i>' + n + "<b>" + D.phases[i] + "%</b></div>"; }).join("");
+  var strip = D.days.map(function (d, i) { return '<div>' + D.dn[i] + '<i class="' + (d ? "on" : "") + '"></i></div>'; }).join("");
+  return '<div class="top"><h3>Today</h3><span>Week ' + D.week + ' of 16</span></div>' +
+    '<div class="orb"><svg width="200" height="200" viewBox="0 0 200 200">' + arcs + '</svg><div class="mid"><div>' + D.pct + '%<small>' + D.streak + ' day streak</small></div></div></div>' +
+    '<div class="lg">' + lg + '</div><div class="strip">' + strip + '</div>' +
+    '<div style="font-weight:800;font-size:14px;margin:4px 4px 2px">' + D.weekTitle + '</div>' + tasks();
+}
+
+[["c1", c1], ["c2", c2], ["c3", c3], ["c4", c4]].forEach(function (p) {
+  ["light", "dark"].forEach(function (m) {
+    var el = document.getElementById(p[0] + "-" + m);
+    if (el) el.innerHTML = p[1](p[0] + m);
+  });
+});
+</script>
